@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Small, fast, privacy-first browser utilities that solve everyday headaches without ads or logins." />
+  <title>MicroTools Studio - Free Privacy-First Web Utilities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #07090f;
+  --surface: #101420;
+  --surface-2: #171d2d;
+  --border: #252e44;
+  --text: #f3f6fc;
+  --muted: #94a3b8;
+  --green: #10b981;
+  --blue: #38bdf8;
+  --pink: #f43f5e;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 20% 0%, #0d2324 0%, var(--bg) 45%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 28px;
+  background: rgba(7, 9, 15, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 14px var(--green);
+}
+
+.logo-text {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+}
+
+.logo-text span {
+  color: var(--green);
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topnav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.topnav a:hover {
+  color: var(--text);
+}
+
+.topnav .nav-cta {
+  padding: 7px 14px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Layout */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 18px 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+
+.hero {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.8vw, 3.2rem);
+  margin: 0 0 14px;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #031c13;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  cursor: default;
+}
+
+/* Sections */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.45rem;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  border-color: var(--green);
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* Tools Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tool-card.is-live:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.tool-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tool-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.tool-icon.pink {
+  background: rgba(244, 63, 94, 0.14);
+  color: var(--pink);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.tool-icon.blue {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--blue);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.tool-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.status-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.status-badge.live {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.status-badge.soon {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.tool-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.tool-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.tool-bullets {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.tool-footer {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.tool-footer .btn {
+  width: 100%;
+}
+
+/* Pillars */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.pillar-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pillar-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+}
+
+.pillar-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* Request Box */
+.request-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.request-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+}
+
+.request-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.idea-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.idea-form input {
+  flex: 1;
+  min-width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.idea-form input:focus {
+  border-color: var(--green);
+}
+
+.idea-msg {
+  font-size: 0.84rem;
+  color: #6ee7b7;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 22px 16px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+@media (max-width: 820px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+  }
+
+  .topnav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .topnav a {
+    font-size: 0.8rem;
+  }
+
+  .container {
+    padding: 24px 14px 48px;
+    gap: 36px;
+  }
+
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .btn,
+  .idea-form .btn {
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <span class="logo-text">MICRO<span>TOOLS</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="#tools">Live Tools</a>
+      <a href="#roadmap">Coming Soon</a>
+      <a href="#why">Why Us</a>
+      <a href="#request" class="nav-cta">Request Tool</a>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-badge">100% Browser-Based | Zero Account Needed</div>
+      <h1>Small Tools That Solve <span class="gradient-text">Real Daily Problems.</span></h1>
+      <p>
+        No bloated dashboards, no mandatory signups, and no save-blocking video ads. Pick a tool below and get your job done in seconds right inside your browser.
+      </p>
+      <div class="hero-actions">
+        <a href="#tools" class="btn btn-primary">Browse Live Tools</a>
+        <a href="#request" class="btn btn-secondary">Suggest a New Tool</a>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Live Web Tools</h2>
+          <p>Ready to use right now on mobile or desktop.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="filter-btn active" data-filter="all" type="button">All (5)</button>
+          <button class="filter-btn" data-filter="live" type="button">Live (2)</button>
+          <button class="filter-btn" data-filter="soon" type="button">In Lab (3)</button>
+        </div>
+      </div>
+
+      <div id="toolsGrid" class="tools-grid"></div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Built Differently</h2>
+          <p>Designed around real frustrations shared by students, creators, and freelancers.</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <h3>Private On-Device Processing</h3>
+          <p>Sensitive IDs, signatures, photos, and videos stay locally in your browser rather than sitting on third-party servers.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3>Zero Friction Under Deadlines</h3>
+          <p>No forced sign-in walls and no annoying 30-second video ads blocking your download when a form deadline is minutes away.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3>Mobile-First &amp; Installable</h3>
+          <p>Every utility works smoothly on phone screens and desktop browsers, with clean layouts and fast local exports.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="request-card" id="request">
+        <div>
+          <h2>Have an Annoying Task You Want Automated?</h2>
+          <p>Tell us what repetitive file, form, creator, or small-business task wastes your time. The best ideas become our next free tool.</p>
+        </div>
+        <form id="ideaForm" class="idea-form">
+          <input id="ideaInput" type="text" placeholder="e.g. Auto-format WhatsApp orders into a clean UPI bill..." required />
+          <button class="btn btn-primary" type="submit">Submit Idea</button>
+        </form>
+        <div id="ideaMsg" class="idea-msg hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MicroTools Studio | Hosted Free on GitHub Pages | <a href="#tools">FormFit</a> &middot; <a href="#tools">PhonkCut</a></span>
+  </footer>
+
+  <script type="module">
+/**
+ * Studio Hub Configuration
+ * When hosted on <username>.github.io, leave customUrl empty ('') to auto-link
+ * to https://<username>.github.io/<repo>/ automatically.
+ * If hosted on Netlify or a custom domain, set customUrl (e.g. 'https://formfit.netlify.app').
+ */
+const STUDIO_CONFIG = {
+  contactEmail: '', // Optional: e.g. 'you@gmail.com' to open mailto on idea submit
+  tools: [
+    {
+      id: 'formfit',
+      name: 'FormFit',
+      subtitle: 'Exam, Govt & Visa Photo, Signature & PDF Fixer',
+      repo: 'formfit',
+      customUrl: '',
+      status: 'live',
+      color: 'green',
+      icon: 'doc',
+      description:
+        'Resize photos, clean handwritten signatures, and shrink PDFs strictly under target KB limits for SSC, UPSC, IBPS, Passport Seva, and Visa portals.',
+      bullets: [
+        'Exact-KB binary search (e.g. 20-50 KB) with zero guessing',
+        'Non-destructive white paper cleanup for signatures',
+        '1-page A4 Front + Back ID card PDF builder',
+      ],
+      tags: ['100% Offline', 'SSC / UPSC / Visa', 'Exact KB'],
+    },
+    {
+      id: 'phonkcut',
+      name: 'PhonkCut',
+      subtitle: 'Universal AI Beat-Sync Video Editor',
+      repo: 'phonkcut',
+      customUrl: '',
+      status: 'live',
+      color: 'pink',
+      icon: 'video',
+      description:
+        'Drop any song or video soundtrack to auto-detect BPM, drops, and clip durations, then auto-trim clips with beat-synced shakes, zooms, and RGB splits.',
+      bullets: [
+        'Works with Phonk, EDM, Hip-Hop, Pop, and Anime tracks',
+        'Auto-trims longer clips from the start (zero pre-cutting)',
+        'Free 720p & 1080p MP4 export with WebGL2 preview',
+      ],
+      tags: ['Web Audio AI', 'WebGL2 VFX', '720p / 1080p'],
+    },
+    {
+      id: 'orderbill',
+      name: 'OrderBill',
+      subtitle: 'WhatsApp Order & UPI Payment Matcher',
+      repo: 'orderbill',
+      customUrl: '',
+      status: 'soon',
+      color: 'blue',
+      icon: 'chat',
+      description:
+        'Turn messy WhatsApp text orders into clean itemized bills, generate instant UPI payment links, and track paid vs pending shop customers.',
+      bullets: [
+        'Paste WhatsApp order text -> instant structured bill',
+        '1-tap polite payment reminder messages',
+        'Built for Instagram sellers, home bakers & small shops',
+      ],
+      tags: ['WhatsApp CRM', 'UPI Links', 'Small Business'],
+    },
+    {
+      id: 'voicebill',
+      name: 'VoiceBill',
+      subtitle: '10-Second Voice-to-PDF Invoice Maker',
+      repo: 'voicebill',
+      customUrl: '',
+      status: 'soon',
+      color: 'green',
+      icon: 'mic',
+      description:
+        'Speak one sentence after finishing a freelance or repair job and get a clean downloadable PDF invoice with late-payment follow-up templates.',
+      bullets: [
+        'Zero-signup offline PDF invoice generation',
+        'Pre-written Day 3 / Day 7 / Day 14 polite nudge templates',
+        'Built for freelancers & independent contractors',
+      ],
+      tags: ['Voice Input', 'PDF Invoice', 'Freelancers'],
+    },
+    {
+      id: 'trialguard',
+      name: 'TrialGuard',
+      subtitle: 'Free-Trial & Warranty Expiry Reminder',
+      repo: 'trialguard',
+      customUrl: '',
+      status: 'soon',
+      color: 'blue',
+      icon: 'bell',
+      description:
+        'Log free trials and snap product receipts locally so you get reminded 48h before surprise subscription charges or warranty expirations.',
+      bullets: [
+        'No scary bank account login required',
+        'Receipt OCR + warranty countdown alerts',
+        'Calendar export for upcoming renewals',
+      ],
+      tags: ['Privacy-First', 'Receipt OCR', 'Android / PWA'],
+    },
+  ],
+};
+
+const ICONS = {
+  doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
+  video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`,
+  chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+  mic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>`,
+  bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`,
+};
+
+function resolveToolUrl(tool) {
+  if (tool.customUrl) return tool.customUrl;
+  const host = window.location.hostname;
+  if (host.endsWith('.github.io')) {
+    return `https://${host}/${tool.repo}/`;
+  }
+  // Fallback for local preview or Netlify subfolder deploy
+  return `./${tool.repo}/`;
+}
+
+const toolsGrid = document.getElementById('toolsGrid');
+let currentFilter = 'all';
+
+function renderTools() {
+  toolsGrid.innerHTML = '';
+  const visible = STUDIO_CONFIG.tools.filter((t) =>
+    currentFilter === 'all' ? true : t.status === currentFilter
+  );
+
+  for (const tool of visible) {
+    const isLive = tool.status === 'live';
+    const url = resolveToolUrl(tool);
+
+    const card = document.createElement('article');
+    card.className = `tool-card ${isLive ? 'is-live' : ''}`;
+    card.innerHTML = `
+      <div class="tool-top">
+        <span class="tool-icon ${tool.color}" aria-hidden="true">${ICONS[tool.icon] || ICONS.doc}</span>
+        <span class="status-badge ${tool.status}">${isLive ? 'LIVE NOW' : 'IN LAB'}</span>
+      </div>
+      <div>
+        <h3>${tool.name}</h3>
+        <div class="tool-desc" style="color:#cbd5e1; font-weight:600; margin-top:2px;">${tool.subtitle}</div>
+      </div>
+      <p class="tool-desc">${tool.description}</p>
+      <ul class="tool-bullets">
+        ${tool.bullets.map((b) => `<li>${b}</li>`).join('')}
+      </ul>
+      <div class="tool-tags">
+        ${tool.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
+      </div>
+      <div class="tool-footer">
+        ${
+          isLive
+            ? `<a class="btn btn-primary" href="${url}">Open ${tool.name}</a>`
+            : `<button class="btn btn-disabled" type="button" disabled>Coming Soon</button>`
+        }
+      </div>
+    `;
+    toolsGrid.appendChild(card);
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderTools();
+  });
+});
+
+// Idea request form
+const ideaForm = document.getElementById('ideaForm');
+const ideaInput = document.getElementById('ideaInput');
+const ideaMsg = document.getElementById('ideaMsg');
+
+ideaForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = (ideaInput.value || '').trim();
+  if (!text) return;
+
+  const saved = JSON.parse(localStorage.getItem('studio_idea_requests') || '[]');
+  saved.push({ text, createdAt: new Date().toISOString() });
+  localStorage.setItem('studio_idea_requests', JSON.stringify(saved));
+
+  if (STUDIO_CONFIG.contactEmail) {
+    const subj = encodeURIComponent('MicroTools Studio - New Tool Idea');
+    const body = encodeURIComponent(text);
+    window.location.href = `mailto:${STUDIO_CONFIG.contactEmail}?subject=${subj}&body=${body}`;
+  }
+
+  ideaInput.value = '';
+  ideaMsg.classList.remove('hidden');
+  ideaMsg.textContent = `Saved locally: "${text}" - connect STUDIO_CONFIG.contactEmail or a Formspree/Supabase endpoint to collect submissions online.`;
+});
+
+renderTools();
+
+</script>
+</body>
+</html>
